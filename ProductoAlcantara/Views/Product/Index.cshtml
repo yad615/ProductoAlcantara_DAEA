@@ -1,0 +1,181 @@
+﻿@model IEnumerable<ProductoAlcantara.Models.ProductModel>
+@{
+    ViewBag.Title = "Productos";
+}
+
+<style>
+    .products-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid #e8d5e8;
+    }
+
+    .header-section h2 {
+        color: #7c3e7c;
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .btn-create {
+        background: linear-gradient(135deg, #b57fb5 0%, #8b5a8b 100%);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(181, 127, 181, 0.3);
+        font-weight: 500;
+    }
+
+    .btn-create:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(181, 127, 181, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .products-table {
+        width: 100%;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .products-table thead {
+        background: linear-gradient(135deg, #d4a5d4 0%, #b57fb5 100%);
+    }
+
+    .products-table th {
+        padding: 1.2rem;
+        text-align: left;
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+
+    .products-table tbody tr {
+        border-bottom: 1px solid #f0e6f0;
+        transition: all 0.3s ease;
+    }
+
+    .products-table tbody tr:hover {
+        background-color: #faf5fa;
+        transform: scale(1.01);
+    }
+
+    .products-table td {
+        padding: 1rem 1.2rem;
+        color: #4a4a4a;
+    }
+
+    .action-links {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    .action-links a {
+        color: #8b5a8b;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        padding: 0.3rem 0.6rem;
+        border-radius: 5px;
+    }
+
+    .action-links a:hover {
+        background-color: #f0e6f0;
+        color: #6b3a6b;
+    }
+
+    .action-links a:not(:last-child)::after {
+        content: '•';
+        margin-left: 0.8rem;
+        color: #d4a5d4;
+    }
+
+    @@media (max-width: 768px) {
+        .products-container {
+            padding: 1rem;
+        }
+
+        .header-section {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .products-table {
+            font-size: 0.9rem;
+        }
+
+        .action-links {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .action-links a:not(:last-child)::after {
+            display: none;
+        }
+    }
+</style>
+
+<div class="products-container">
+    <div class="header-section">
+        <h2>✨ Productos</h2>
+        @Html.ActionLink("+ Crear Nuevo", "Create", null, new { @class = "btn-create" })
+    </div>
+
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Price)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ExpirationDate)
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Price)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ExpirationDate)
+                    </td>
+                    <td>
+                        <div class="action-links">
+                            @Html.ActionLink("Editar", "Edit", new { id = item.Id })
+                            @Html.ActionLink("Detalles", "Details", new { id = item.Id })
+                            @Html.ActionLink("Eliminar", "Delete", new { id = item.Id })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

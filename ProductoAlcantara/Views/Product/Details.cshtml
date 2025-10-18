@@ -1,0 +1,205 @@
+﻿@model ProductoAlcantara.Models.ProductModel
+@{
+    ViewBag.Title = "Details";
+}
+
+<style>
+    .details-container {
+        max-width: 700px;
+        margin: 2rem auto;
+        padding: 2rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header-section {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 3px solid #e8d5e8;
+    }
+
+    .header-section h2 {
+        color: #7c3e7c;
+        font-size: 2rem;
+        margin: 0 0 0.5rem 0;
+        font-weight: 600;
+    }
+
+    .header-section h4 {
+        color: #b57fb5;
+        font-size: 1.1rem;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .details-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2.5rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-item {
+        display: flex;
+        padding: 1.2rem 0;
+        border-bottom: 1px solid #f0e6f0;
+        transition: all 0.2s ease;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-item:hover {
+        background-color: #faf5fa;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        border-radius: 8px;
+    }
+
+    .detail-label {
+        color: #7c3e7c;
+        font-weight: 600;
+        min-width: 180px;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+        display: flex;
+        align-items: center;
+    }
+
+    .detail-label::after {
+        content: ':';
+        margin-left: 0.3rem;
+    }
+
+    .detail-value {
+        color: #4a4a4a;
+        font-size: 1rem;
+        flex: 1;
+        display: flex;
+        align-items: center;
+    }
+
+    .actions-container {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        color: white;
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(181, 127, 181, 0.3);
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #b57fb5 0%, #8b5a8b 100%);
+    }
+
+    .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(181, 127, 181, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, #d4a5d4 0%, #b57fb5 100%);
+    }
+
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 165, 212, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-back::before {
+        content: '← ';
+        margin-right: 0.3rem;
+    }
+
+    /* Iconos decorativos */
+    .detail-label::before {
+        content: '✦';
+        margin-right: 0.5rem;
+        color: #d4a5d4;
+        font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .details-container {
+            padding: 1rem;
+        }
+
+        .details-card {
+            padding: 1.5rem;
+        }
+
+        .detail-item {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-label {
+            min-width: auto;
+        }
+
+        .actions-container {
+            flex-direction: column;
+        }
+
+        .btn-action {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="details-container">
+    <div class="header-section">
+        <h2>✨ Detalles del Producto</h2>
+        <h4>Información Completa</h4>
+    </div>
+
+    <div class="details-card">
+        <div class="detail-item">
+            <dt class="detail-label">
+                @Html.DisplayNameFor(model => model.Name)
+            </dt>
+            <dd class="detail-value">
+                @Html.DisplayFor(model => model.Name)
+            </dd>
+        </div>
+
+        <div class="detail-item">
+            <dt class="detail-label">
+                @Html.DisplayNameFor(model => model.Price)
+            </dt>
+            <dd class="detail-value">
+                @Html.DisplayFor(model => model.Price)
+            </dd>
+        </div>
+
+        <div class="detail-item">
+            <dt class="detail-label">
+                @Html.DisplayNameFor(model => model.ExpirationDate)
+            </dt>
+            <dd class="detail-value">
+                @Html.DisplayFor(model => model.ExpirationDate)
+            </dd>
+        </div>
+    </div>
+
+    <div class="actions-container">
+        @Html.ActionLink("Editar", "Edit", new { id = Model.Id }, new { @class = "btn-action btn-edit" })
+        @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn-action btn-back" })
+    </div>
+</div>

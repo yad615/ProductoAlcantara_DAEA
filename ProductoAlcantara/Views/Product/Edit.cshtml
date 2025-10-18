@@ -1,0 +1,215 @@
+﻿@model ProductoAlcantara.Models.ProductModel
+@{
+    ViewBag.Title = "Edit";
+}
+
+<style>
+    .edit-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .header-section {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 3px solid #e8d5e8;
+    }
+
+    .header-section h2 {
+        color: #7c3e7c;
+        font-size: 2rem;
+        margin: 0 0 0.5rem 0;
+        font-weight: 600;
+    }
+
+    .header-section h4 {
+        color: #b57fb5;
+        font-size: 1.1rem;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .control-label {
+        color: #7c3e7c;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e8d5e8;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #fafafa;
+        box-sizing: border-box;
+    }
+
+    /* Asegurar que el input de fecha sea tipo date */
+    input[type="date"].form-control,
+    input[type="datetime-local"].form-control {
+        padding: 0.7rem;
+        line-height: 1.5;
+        min-height: 45px;
+    }
+
+    /* Mejorar la visualización del calendario en inputs de fecha */
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        padding: 0.3rem;
+        background-color: #b57fb5;
+        border-radius: 5px;
+        margin-left: 0.5rem;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #b57fb5;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(181, 127, 181, 0.1);
+    }
+
+    .text-danger {
+        color: #d87093;
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    .validation-summary-errors {
+        background-color: #fff0f5;
+        border-left: 4px solid #d87093;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .validation-summary-errors ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: #d87093;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #b57fb5 0%, #8b5a8b 100%);
+        color: white;
+        padding: 0.9rem 2.5rem;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(181, 127, 181, 0.3);
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(181, 127, 181, 0.4);
+    }
+
+    .back-link-container {
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    .back-link {
+        color: #8b5a8b;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .back-link:hover {
+        background-color: #f0e6f0;
+        color: #6b3a6b;
+        text-decoration: none;
+    }
+
+    .back-link::before {
+        content: '← ';
+        margin-right: 0.3rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .edit-container {
+            padding: 1rem;
+        }
+
+        .form-card {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="edit-container">
+    <div class="header-section">
+        <h2>✏️ Editar Producto</h2>
+        <h4>Modificar Información</h4>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-card">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary-errors" })
+            @Html.HiddenFor(model => model.Id)
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingresa el nombre del producto" } })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Price, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control", placeholder = "0.00" } })
+                @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.ExpirationDate, htmlAttributes: new { @class = "control-label" })
+                @Html.EditorFor(model => model.ExpirationDate, new { htmlAttributes = new { @class = "form-control", type = "datetime-local" } })
+                @Html.ValidationMessageFor(model => model.ExpirationDate, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Guardar Cambios" class="btn-submit" />
+            </div>
+        </div>
+    }
+
+    <div class="back-link-container">
+        @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "back-link" })
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
